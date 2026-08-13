@@ -71,6 +71,7 @@ export function Terminal() {
             "  stack             list engineering competencies",
             "  socials           list contact links",
             "  github            open GitHub profile",
+            "  repo              open this site's source code",
             "  email             copy email to clipboard",
             "  goto <section>    scroll to a section (overview/projects/stack/activity)",
             "  theme <mode>      switch theme (dark/light) or toggle",
@@ -145,6 +146,12 @@ export function Terminal() {
         case "github":
           print("Opening GitHub…");
           window.open(`https://github.com/${profile.handle}`, "_blank");
+          break;
+
+        case "repo":
+        case "source":
+          print("Opening this site's source repository…");
+          window.open(`https://github.com/${profile.handle}/portfolio`, "_blank");
           break;
 
         case "email":
