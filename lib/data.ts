@@ -97,10 +97,18 @@ export type Project = {
   name: string;
   category: string;
   year: string;
+  /** Short label describing my involvement, shown at a glance. */
+  role: string;
   stack: string[];
+  /** One-line "what it does", scannable at a glance. */
   summary: string;
-  /** Highlighted technical achievements, structured for scannability. */
-  highlights: string[];
+  /** Client-oriented case study (progressive disclosure). */
+  problem: string;
+  solution: string;
+  /** Concrete functionality actually built — plain, benefit-oriented. */
+  features: string[];
+  /** Optional live demo URL. Only rendered when set (never fabricate). */
+  liveDemo?: string;
   repo?: string;
 };
 
@@ -110,13 +118,20 @@ export const projects: Project[] = [
     name: "Kiroku",
     category: "Manga Tracker Desktop App",
     year: "2025",
+    role: "Solo full-stack desktop build",
     stack: ["Java Swing", "SQLite", "Git", "IntelliJ IDEA"],
     summary:
-      "Architected a dedicated desktop tracking application with high-performance local persistence.",
-    highlights: [
-      "Integrated **structured relational data models** via **SQLite** to guarantee high-performance local data persistence and eliminate manual data handling.",
-      "Optimized structural layout rendering to ship a responsive, **zero-overhead client interface** in **Java Swing**.",
-      "Maintained a clean **Git** history in **IntelliJ IDEA** with disciplined commit hygiene.",
+      "A desktop app that keeps manga reading progress organized and saved locally.",
+    problem:
+      "Readers following many ongoing manga series lose track of what they've read, and managing that in spreadsheets or from memory quickly becomes messy and unreliable.",
+    solution:
+      "I built a dedicated desktop application that keeps every series and its reading progress in one organized place. It stores data locally so the app stays fast and works without an internet connection.",
+    features: [
+      "Track series and reading progress in one place",
+      "Local data that persists between sessions",
+      "Structured relational data model built on SQLite",
+      "Responsive, lightweight desktop interface",
+      "Clean, version-controlled codebase",
     ],
     repo: "https://github.com/chaoticfame",
   },
@@ -125,13 +140,20 @@ export const projects: Project[] = [
     name: "JoJo's Bizarre Coffee",
     category: "Full-Stack Web Platform",
     year: "2025",
+    role: "Solo full-stack build",
     stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     summary:
-      "Engineered an end-to-end dynamic e-commerce web architecture with clean server-side logic.",
-    highlights: [
-      "Designed **relational database schemas** in **MySQL** and integrated clean **backend transaction logic** to manage user sessions and state.",
-      "Built dynamic, server-rendered views in **PHP** wired to an interactive **JavaScript** front end.",
-      "Actively troubleshot application logic to maintain a **seamless, fully debugged** user experience.",
+      "An online storefront where customers can browse a coffee shop's products and services.",
+    problem:
+      "A coffee shop needs an online storefront where customers can browse products, learn about the business, and interact with its services.",
+    solution:
+      "I built a full-stack coffee shop web platform that gives customers a dynamic online experience, connecting the website, server-side logic, and database so content stays interactive and up to date.",
+    features: [
+      "Product browsing and management",
+      "User sessions and authentication",
+      "Structured MySQL database for products and user data",
+      "Dynamic, server-rendered pages",
+      "Interactive, responsive user interface",
     ],
     repo: "https://github.com/chaoticfame",
   },
@@ -140,13 +162,19 @@ export const projects: Project[] = [
     name: "Hello Sage",
     category: "Academic Repository Ecosystem",
     year: "2024",
+    role: "Repository curation & version control",
     stack: ["Git", "GitHub Ecosystem", "Markdown", "Core Programming"],
     summary:
-      "Curated a comprehensive repository transitioning academic workflows into open-source assets.",
-    highlights: [
-      "Enforced strict **version control practices**, **branch separation**, and semantic code identifier refactoring.",
-      "Transformed academic workflows into **structured open-source assets** with thorough **Markdown** documentation.",
-      "Maintained **production-ready collaborative environments** across the GitHub ecosystem.",
+      "A structured, well-documented home for academic work and coursework code.",
+    problem:
+      "Academic coursework and code often live in scattered files, making it hard to track progress, collaborate, or show a clear history of work.",
+    solution:
+      "I organized academic work into a well-structured, documented repository using professional version-control practices, so the work is easy to navigate, review, and build on.",
+    features: [
+      "Structured repository organization",
+      "Disciplined Git version control and branch separation",
+      "Clear Markdown documentation",
+      "Readable, semantically organized code",
     ],
     repo: "https://github.com/chaoticfame",
   },

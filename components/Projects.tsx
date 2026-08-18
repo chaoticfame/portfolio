@@ -1,8 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/lib/data";
-import { Badge } from "./ui/Badge";
+import { ArrowRight } from "lucide-react";
+import { profile, projects } from "@/lib/data";
+import { ProjectCard } from "./ProjectCard";
 import { Reveal } from "./ui/Reveal";
-import { RichText } from "./ui/RichText";
 import { SectionHeading } from "./ui/SectionHeading";
 
 export function Projects() {
@@ -15,65 +14,38 @@ export function Projects() {
         <SectionHeading
           index="02"
           title="Production Projects"
-          description="Core builds documented with measurable engineering outcomes — what was achieved, how it was measured, and the implementation that delivered it."
+          description="Real builds framed as case studies — the problem each one solves, what I built, the tech behind it, and where to see it."
         />
 
         <div className="flex flex-col gap-4">
           {projects.map((project, i) => (
             <Reveal as="article" key={project.id} delay={i * 0.05}>
-              <div className="group grid grid-cols-1 gap-8 rounded-xl border border-hairline bg-panel/20 p-6 transition-colors duration-300 hover:border-hairline-strong hover:bg-panel/40 md:grid-cols-[1fr_1.5fr] md:p-8">
-                {/* Left: identity */}
-                <div className="flex flex-col">
-                  <div className="flex items-center justify-between font-mono text-xs text-faint">
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    <span>{project.year}</span>
-                  </div>
-
-                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-content">
-                    {project.name}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-wider text-faint">
-                    {project.category}
-                  </p>
-
-                  <p className="mt-4 text-sm leading-relaxed text-muted">
-                    {project.summary}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.stack.map((tech) => (
-                      <Badge key={tech}>{tech}</Badge>
-                    ))}
-                  </div>
-
-                  {project.repo ? (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-6 inline-flex w-fit items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-content"
-                    >
-                      View repository
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  ) : null}
-                </div>
-
-                {/* Right: metric-driven highlights */}
-                <ul className="flex flex-col gap-4 border-hairline md:border-l md:pl-8">
-                  {project.highlights.map((highlight, h) => (
-                    <li key={h} className="flex gap-3">
-                      <span className="mt-2 h-px w-4 shrink-0 bg-hairline-strong" />
-                      <p className="text-[15px] leading-relaxed text-muted">
-                        <RichText text={highlight} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ProjectCard project={project} index={i} />
             </Reveal>
           ))}
         </div>
+
+        {/* Client-oriented CTA */}
+        <Reveal className="mt-6">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-xl border border-hairline bg-panel/20 p-6 md:flex-row md:items-center md:p-8">
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight text-content">
+                Have a project in mind?
+              </h3>
+              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
+                I build modern websites and web applications for individuals,
+                organizations, and small businesses.
+              </p>
+            </div>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-hairline bg-panel/40 px-5 py-2.5 font-mono text-sm text-content transition-colors hover:border-hairline-strong hover:bg-panel/70"
+            >
+              Let&apos;s Work Together
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
