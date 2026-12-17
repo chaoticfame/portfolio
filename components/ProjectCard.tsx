@@ -2,7 +2,11 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 import type { Project } from "@/lib/data";
 import { Badge } from "./ui/Badge";
 
@@ -109,6 +113,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             animate={reduceMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+            onAnimationComplete={() => ScrollTrigger.refresh()}
             className="overflow-hidden"
           >
             <div className="mt-6 grid gap-6 border-t border-hairline pt-6 md:grid-cols-2 md:gap-8">

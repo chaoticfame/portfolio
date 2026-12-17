@@ -12,13 +12,14 @@ import {
 export const profile = {
   handle: "chaoticfame",
   name: "Demi Elago",
-  role: "Full-Stack Developer & Software Engineer",
-  location: "Available for collaboration",
+  fullName: "Anton Demetrio A. Elago",
+  role: "Full-Stack & AI Engineer · Technical QA Consultant",
+  location: "Antipolo, Philippines",
   headline:
-    "Software Engineer building robust backend structures, desktop applications, and data-driven systems.",
-  focus: "Focused on code integrity and scalable architectures.",
+    "Full-Stack & AI Engineer building offline-first security tools, modern web platforms, and data-driven systems.",
+  focus: "Focused on clean architecture, local AI workflows, and production reliability.",
   narrative:
-    "I treat academic work and repository builds as production-grade implementations — enforcing clean git workflows, relational data integrity, and zero-overhead client interfaces across every layer of the stack.",
+    "BSIT student at Our Lady of Fatima University and Technical QA Consultant building deterministic Python CLIs, React and Node.js applications, and real-time dashboards with strict relational integrity and CI/CD discipline.",
   email: "aaelago@gmail.com",
 } as const;
 
@@ -34,9 +35,39 @@ export const about = {
   initials: "DE",
   displayName: "Demi Elago",
   paragraphs: [
-    "I'm an upcoming third year and an aspiring full-stack developer and software engineer. I build desktop applications, full-stack web platforms, and data-driven systems — with a deep focus on backend logic and relational database architecture.",
-    "These days I'm going deeper into cybersecurity, AI/ML infrastructure, and AI Engineering. I treat every academic build like production: clean git workflows, strict version control, and interfaces with zero overhead.",
-    "I love turning rough ideas into structured systems that actually hold up under real use.",
+    "I'm Anton Demetrio \"Demi\" Elago, a 3rd-year BSIT student at Our Lady of Fatima University in Antipolo and a Technical QA Tester & Scripting Consultant for remote indie game development teams.",
+    "I build full-stack web platforms in React, Next.js, Node.js, and Express, alongside offline-first Python security tooling and local LLM orchestration with Ollama and MCP.",
+    "Whether migrating legacy SQLite schemas into JWT-authenticated APIs or auditing runtime crash dumps, I treat every build like production: deterministic logic, clean version control, and zero-overhead interfaces.",
+  ],
+  education: {
+    school: "Our Lady of Fatima University",
+    location: "Antipolo, Philippines",
+    degree: "Bachelor of Science in Information Technology",
+    period: "2024 - 2028",
+  },
+  experience: [
+    {
+      org: "Indie Game Development Community",
+      role: "Technical QA Tester & Scripting Consultant",
+      location: "Remote",
+      period: "2024 - Present",
+      highlights: [
+        "Execute static and dynamic test suites across Python/Ren'Py and C#/Unity builds, catching release-blocking save-state and UI scaling defects before public releases.",
+        "Perform root-cause analysis on runtime crash dumps and traceback.txt logs to isolate unhandled exceptions, broken state serialization, and branched logic regressions.",
+        "Develop diagnostic Python scripts and draft code patches with AI-assisted debugging workflows to accelerate defect reproduction and turnaround.",
+        "Audit custom engine toolkits and state managers for memory efficiency, responsive UI scaling, and state persistence.",
+      ],
+    },
+    {
+      org: "Cisco Networking & Tech Portfolio Development",
+      role: "Independent Learner & Project Lead",
+      location: "Antipolo, Philippines",
+      period: "2025 - 2026",
+      highlights: [
+        "Maintained Hello Sage, an open repository documenting practical Cisco networking topologies, subnetting labs, and routing models, and configured openSUSE Linux servers on VirtualBox.",
+        "Shipped a static-generated developer portfolio in Next.js 14 (App Router), TypeScript, and Tailwind CSS with automated Vercel CI/CD preview deployments.",
+      ],
+    },
   ],
 } as const;
 
@@ -61,7 +92,7 @@ export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
     handle: "Anton Demetrio Elago",
-    href: "https://www.linkedin.com/in/anton-demetrio-elago-b3a167201/",
+    href: "https://www.linkedin.com/in/anton-demetrio-elago",
     icon: Linkedin,
   },
   {
@@ -82,10 +113,10 @@ export type Metric = {
 };
 
 export const metrics: Metric[] = [
-  { value: "2+", label: "Yrs. Architecture" },
-  { value: "Full-Stack", label: "Engineering" },
-  { value: "Git", label: "Workflows" },
-  { value: "10+", label: "Tech Proficiencies" },
+  { value: "2024+", label: "Technical QA & Dev" },
+  { value: "4", label: "Flagship Builds" },
+  { value: "Full-Stack", label: "& AI Engineering" },
+  { value: "BSIT", label: "OLFU Antipolo" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -114,69 +145,92 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "kiroku",
-    name: "Kiroku",
-    category: "Manga Tracker Desktop App",
-    year: "2025",
-    role: "Solo full-stack desktop build",
-    stack: ["Java Swing", "SQLite", "Git", "IntelliJ IDEA"],
+    id: "traceguard",
+    name: "TraceGuard",
+    category: "Offline-First SSH Log Triage CLI",
+    year: "2026",
+    role: "Creator & Systems Engineer",
+    stack: ["Python 3.11", "SQLite", "Ollama", "Pytest", "GitHub Actions"],
     summary:
-      "A desktop app that keeps manga reading progress organized and saved locally.",
+      "Offline-first Python 3.11 CLI package with zero third-party runtime dependencies that parses SSH auth logs, flags deterministic security candidates, and exports versioned JSON reports.",
     problem:
-      "Readers following many ongoing manga series lose track of what they've read, and managing that in spreadsheets or from memory quickly becomes messy and unreliable.",
+      "Triaging raw SSH authentication logs manually is slow and error-prone, while feeding raw server logs directly to cloud LLMs risks leaking sensitive hostnames and IP addresses.",
     solution:
-      "I built a dedicated desktop application that keeps every series and its reading progress in one organized place. It stores data locally so the app stays fast and works without an internet connection.",
+      "I engineered a zero-dependency Python 3.11 CLI that runs deterministic log detectors first, persists byte-offset source evidence in SQLite, and sanitizes identifiers before invoking optional local Ollama explanations.",
     features: [
-      "Track series and reading progress in one place",
-      "Local data that persists between sessions",
-      "Structured relational data model built on SQLite",
-      "Responsive, lightweight desktop interface",
-      "Clean, version-controlled codebase",
+      "Zero third-party runtime dependencies for air-gapped or minimal Linux hosts",
+      "Bounded SSH authentication log parser with deterministic candidate detection",
+      "Byte-offset source evidence persisted in SQLite for auditable tracebacks",
+      "Identifier-sanitization layer before optional local Ollama LLM explanations",
+      "Versioned JSON report exports verified by Pytest and GitHub Actions CI",
     ],
-    repo: "https://github.com/chaoticfame",
+    repo: "https://github.com/chaoticfame/traceguard",
+  },
+  {
+    id: "kiroku",
+    name: "Kiroku Media Tracking Platform",
+    category: "Full-Stack Web Application",
+    year: "2026",
+    role: "Full-Stack Architect & Migration Lead",
+    stack: ["React 18", "Node.js", "Express", "SQLite", "JWT", "REST API"],
+    summary:
+      "Multi-user media tracking web app migrated from a legacy Java Swing desktop tracker while preserving full SQLite schema compatibility.",
+    problem:
+      "The original Java Swing desktop build kept manga tracking fast locally, but could not support multi-user web sessions, live external catalog search, or cross-device access.",
+    solution:
+      "I migrated the tracker to React 18 and Node.js/Express using node:sqlite to stay compatible with existing kiroku.db databases, adding JWT auth and a caching proxy for the Jikan v4 API.",
+    features: [
+      "Schema-compatible migration preserving existing kiroku.db SQLite databases via node:sqlite",
+      "JWT-authenticated REST API endpoints for secure multi-user sessions",
+      "Backend caching proxy for the Jikan v4 API with live catalog search",
+      "Multi-field sorting and instant episode or chapter progress mutations",
+      "Responsive React 18 client interface with optimistic UI updates",
+    ],
+    repo: "https://github.com/chaoticfame/Kiroku",
+  },
+  {
+    id: "usgs-seismic-dashboard",
+    name: "USGS Seismic Telemetry Dashboard",
+    category: "Real-Time Geospatial Dashboard",
+    year: "2026",
+    role: "Frontend & Data Visualization Engineer",
+    stack: ["JavaScript", "REST APIs", "Leaflet.js", "Chart.js", "Vercel"],
+    summary:
+      "Real-time geospatial dashboard consuming live USGS GeoJSON REST feeds to visualize magnitude-scaled seismic clusters and distributions.",
+    problem:
+      "Raw USGS GeoJSON earthquake feeds are dense and difficult to filter quickly across shifting time windows and magnitude thresholds.",
+    solution:
+      "I built and deployed an interactive Leaflet.js map paired with Chart.js statistical distributions, giving users instant client-side filtering over live seismic telemetry with automated Vercel CI/CD.",
+    features: [
+      "Live ingestion of USGS GeoJSON REST earthquake feeds",
+      "Magnitude-scaled seismic cluster visualization on an interactive Leaflet.js map",
+      "Client-side time-window and magnitude threshold filtering",
+      "Synchronized Chart.js magnitude and depth distribution charts",
+      "Automated Vercel CI/CD deployment pipeline",
+    ],
+    repo: "https://github.com/chaoticfame/earthquake-detector-app",
   },
   {
     id: "jojos-bizarre-coffee",
-    name: "JoJo's Bizarre Coffee",
-    category: "Full-Stack Web Platform",
+    name: "JoJo's Bizarre Coffee Web Platform",
+    category: "Full-Stack Ordering & Store Platform",
     year: "2025",
-    role: "Solo full-stack build",
-    stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    role: "Solo Full-Stack Engineer",
+    stack: ["PHP", "MySQL", "JavaScript", "HTML/CSS"],
     summary:
-      "An online storefront where customers can browse a coffee shop's products and services.",
+      "Full-stack ordering and store management web application with secure session authentication, real-time cart sync, and admin inventory CRUD.",
     problem:
-      "A coffee shop needs an online storefront where customers can browse products, learn about the business, and interact with its services.",
+      "A coffee storefront needs reliable online ordering, synchronized cart state, and backend inventory controls without risking inconsistent stock or transaction records.",
     solution:
-      "I built a full-stack coffee shop web platform that gives customers a dynamic online experience, connecting the website, server-side logic, and database so content stays interactive and up to date.",
+      "I built a PHP and MySQL full-stack platform backed by normalized relational schemas that enforce data integrity across transaction ledgers, menu stock, and authenticated user sessions.",
     features: [
-      "Product browsing and management",
-      "User sessions and authentication",
-      "Structured MySQL database for products and user data",
-      "Dynamic, server-rendered pages",
-      "Interactive, responsive user interface",
+      "Secure session-based customer and administrator authentication",
+      "Real-time cart state synchronization across browsing and checkout",
+      "Administrative inventory and menu CRUD management pipelines",
+      "Normalized MySQL relational schemas for transaction ledgers and stock",
+      "Responsive storefront UI with dynamic server-rendered pages",
     ],
-    repo: "https://github.com/chaoticfame",
-  },
-  {
-    id: "hello-sage",
-    name: "Hello Sage",
-    category: "Academic Repository Ecosystem",
-    year: "2024",
-    role: "Repository curation & version control",
-    stack: ["Git", "GitHub Ecosystem", "Markdown", "Core Programming"],
-    summary:
-      "A structured, well-documented home for academic work and coursework code.",
-    problem:
-      "Academic coursework and code often live in scattered files, making it hard to track progress, collaborate, or show a clear history of work.",
-    solution:
-      "I organized academic work into a well-structured, documented repository using professional version-control practices, so the work is easy to navigate, review, and build on.",
-    features: [
-      "Structured repository organization",
-      "Disciplined Git version control and branch separation",
-      "Clear Markdown documentation",
-      "Readable, semantically organized code",
-    ],
-    repo: "https://github.com/chaoticfame",
+    repo: "https://github.com/chaoticfame/jojos_coffee_official",
   },
 ];
 
@@ -194,42 +248,68 @@ export const techGroups: TechGroup[] = [
   {
     index: "A",
     title: "Languages",
-    items: ["Java", "Python", "C++", "C"],
+    items: [
+      "Python",
+      "TypeScript & JavaScript (ES6+)",
+      "Java",
+      "SQL & PHP",
+      "C / C++",
+      "HTML5 & CSS3",
+    ],
   },
   {
     index: "B",
-    title: "Web & Backend",
-    items: ["PHP", "JavaScript", "HTML", "CSS", "RESTful Architectures"],
+    title: "Frontend & Backend",
+    items: [
+      "React 18 & Next.js 14 (App Router)",
+      "Node.js & Express.js",
+      "Tailwind CSS & Vite",
+      "REST APIs & JWT Auth",
+    ],
   },
   {
     index: "C",
-    title: "Database & Storage",
-    items: ["MySQL", "SQLite", "Relational Database Modeling"],
+    title: "AI & Agent Engineering",
+    items: [
+      "LLM Orchestration (Ollama, Cloud APIs)",
+      "MCP & Tool Calling",
+      "Claude Code & Cursor",
+    ],
   },
   {
     index: "D",
-    title: "Developer Workflows",
+    title: "Databases",
     items: [
-      "Git",
-      "GitHub",
-      "IntelliJ IDEA",
-      "Automated Debugging",
-      "Virtual Machines (openSUSE Linux)",
+      "SQLite (node:sqlite, Embedded)",
+      "MySQL",
+      "Relational Schema Design",
+      "Indexing & Query Optimization",
     ],
   },
   {
     index: "E",
-    title: "Core Focus Areas",
+    title: "Tools & Infrastructure",
     items: [
-      "Cybersecurity Protocols",
-      "Threat Mitigation",
-      "AI / ML Infrastructure",
+      "Git & GitHub Actions (CI/CD)",
+      "Linux (openSUSE Server)",
+      "VirtualBox",
+      "Vercel & VS Code",
+    ],
+  },
+  {
+    index: "F",
+    title: "Security & QA",
+    items: [
+      "SSH Log Triage",
+      "Static & Dynamic Testing",
+      "Crash Dump & Traceback Analysis",
+      "Pytest, Ren'Py & Unity",
     ],
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  GITHUB FOOTPRINT — mock activity board                                    */
+/*  GITHUB FOOTPRINT — curated flagship activity                              */
 /* -------------------------------------------------------------------------- */
 
 export type RepoCard = {
@@ -244,31 +324,34 @@ export type RepoCard = {
 
 export const repoCards: RepoCard[] = [
   {
-    name: "kiroku",
-    description: "Java Swing manga tracker with a local SQLite persistence layer.",
-    language: "Java",
-    languageColor: "#b07219",
+    name: "traceguard",
+    description:
+      "Offline-first Python 3.11 SSH log triage CLI with SQLite evidence and local Ollama explanations.",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 14,
+    forks: 2,
+    updated: "Recently",
+  },
+  {
+    name: "Kiroku",
+    description:
+      "React 18 + Express + node:sqlite media tracking platform with JWT auth and Jikan v4 proxy.",
+    language: "TypeScript",
+    languageColor: "#3178c6",
     stars: 12,
     forks: 3,
-    updated: "2 days ago",
+    updated: "Recently",
   },
   {
-    name: "jojos-bizarre-coffee",
-    description: "Full-stack PHP + MySQL e-commerce platform with session management.",
-    language: "PHP",
-    languageColor: "#4F5D95",
-    stars: 9,
-    forks: 2,
-    updated: "1 week ago",
-  },
-  {
-    name: "hello-sage",
-    description: "Curated academic repository ecosystem with strict version control.",
-    language: "Markdown",
-    languageColor: "#083fa1",
-    stars: 6,
+    name: "earthquake-detector-app",
+    description:
+      "Real-time USGS GeoJSON seismic telemetry dashboard with Leaflet.js and Chart.js.",
+    language: "JavaScript",
+    languageColor: "#f1e05a",
+    stars: 8,
     forks: 1,
-    updated: "3 weeks ago",
+    updated: "Recently",
   },
 ];
 
@@ -281,36 +364,36 @@ export type CommitEntry = {
 
 export const recentCommits: CommitEntry[] = [
   {
-    hash: "a3f9c21",
-    message: "feat(db): add indexed lookup for tracker entries",
+    hash: "f4c8a12",
+    message: "feat(triage): sanitize host/IP identifiers before Ollama explanation",
     branch: "main",
-    time: "12h",
+    time: "Recent",
+  },
+  {
+    hash: "a3f9c21",
+    message: "feat(kiroku): migrate kiroku.db layer to node:sqlite with JWT auth",
+    branch: "main",
+    time: "Recent",
   },
   {
     hash: "7e1b4d0",
-    message: "refactor(ui): extract reusable panel primitives",
-    branch: "feature/ui-pass",
-    time: "1d",
-  },
-  {
-    hash: "c0d52 af",
-    message: "fix(auth): patch session state race condition",
-    branch: "hotfix/session",
-    time: "3d",
+    message: "feat(seismic): add time-window and magnitude threshold filters",
+    branch: "main",
+    time: "Recent",
   },
   {
     hash: "9b820e4",
-    message: "chore(repo): enforce semantic branch separation",
+    message: "ci(actions): enforce pytest matrix on bounded SSH log fixtures",
     branch: "main",
-    time: "5d",
+    time: "Recent",
   },
 ];
 
 export const contributionStats = [
-  { label: "Commits / yr", value: "480+" },
-  { label: "Active Repos", value: "12" },
-  { label: "Longest Streak", value: "31d" },
-  { label: "Pull Requests", value: "60+" },
+  { label: "Flagship Repos", value: "4+" },
+  { label: "QA Experience", value: "2+ yrs" },
+  { label: "Core Languages", value: "8+" },
+  { label: "CI/CD Pipelines", value: "Vercel + GHA" },
 ];
 
 /* -------------------------------------------------------------------------- */

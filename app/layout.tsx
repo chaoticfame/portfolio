@@ -3,6 +3,7 @@ import { JetBrains_Mono, Inter } from "next/font/google";
 import { profile } from "@/lib/data";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Terminal } from "@/components/Terminal";
+import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import "./globals.css";
 
 const sans = Inter({
@@ -66,9 +67,11 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        {children}
-        <CommandPalette />
-        <Terminal />
+        <SmoothScrollProvider>
+          {children}
+          <CommandPalette />
+          <Terminal />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

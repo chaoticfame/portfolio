@@ -1,13 +1,14 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const variants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 18, scale: 0.985 },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
       duration: 0.55,
       delay,
@@ -34,6 +35,12 @@ export function Reveal({
   as = "div",
 }: RevealProps) {
   const MotionTag = motion[as];
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    const StaticTag = as;
+    return <StaticTag className={className}>{children}</StaticTag>;
+  }
 
   return (
     <MotionTag
@@ -42,7 +49,7 @@ export function Reveal({
       custom={delay}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: 0.15 }}
     >
       {children}
     </MotionTag>

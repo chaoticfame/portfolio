@@ -371,6 +371,7 @@ export function Terminal() {
             {/* Output */}
             <div
               ref={bodyRef}
+              data-lenis-prevent
               className="scrollbar-thin flex-1 overflow-y-auto p-4 font-mono text-[13px] leading-relaxed"
             >
               {lines.map((line, i) => {

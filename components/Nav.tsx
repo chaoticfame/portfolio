@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Search, Terminal } from "lucide-react";
 import { profile, sections } from "@/lib/data";
 import { ThemeToggle } from "./ThemeToggle";
@@ -18,13 +18,11 @@ export function Nav() {
   }, []);
 
   const openPalette = () => window.dispatchEvent(new Event(OPEN_EVENT));
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 8);
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -55,22 +53,22 @@ export function Nav() {
           : "border-b border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-layout items-center justify-between px-5 sm:px-8">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a
           href="#overview"
-          className="group flex items-center gap-2 font-mono text-sm text-content"
+          className="group flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-sm text-content"
         >
           <Terminal className="h-4 w-4 text-muted transition-colors group-hover:text-content" />
           <span className="text-faint">~/</span>
           <span className="font-medium">{profile.handle}</span>
         </a>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-4 lg:flex lg:gap-6">
           {sections.map(({ id, index, label }) => (
-            <li key={id}>
+            <li key={id} className="relative">
               <a
                 href={`#${id}`}
-                className={`flex items-center gap-1.5 font-mono text-xs tracking-wide transition-colors ${
+                className={`relative flex items-center gap-1.5 whitespace-nowrap py-1 font-mono text-xs tracking-wide transition-colors ${
                   active === id
                     ? "text-content"
                     : "text-faint hover:text-muted"
@@ -78,13 +76,20 @@ export function Nav() {
               >
                 <span className="text-[10px] text-faint">{index}</span>
                 {label}
+                {active === id && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-px bg-emerald-400"
+                  />
+                )}
               </a>
             </li>
           ))}
           <li>
             <Link
               href="/about"
-              className="flex items-center gap-1.5 font-mono text-xs tracking-wide text-faint transition-colors hover:text-muted"
+              className="flex items-center gap-1.5 whitespace-nowrap py-1 font-mono text-xs tracking-wide text-faint transition-colors hover:text-muted"
             >
               <span className="text-[10px] text-faint">00</span>
               About
@@ -92,10 +97,10 @@ export function Nav() {
           </li>
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <Link
             href="/about"
-            className="font-mono text-xs text-muted transition-colors hover:text-content md:hidden"
+            className="whitespace-nowrap font-mono text-xs text-muted transition-colors hover:text-content lg:hidden"
           >
             About
           </Link>
@@ -103,7 +108,7 @@ export function Nav() {
             type="button"
             onClick={openPalette}
             aria-label="Open command palette"
-            className="group hidden items-center gap-2 rounded-md border border-hairline px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-hairline-strong hover:text-content sm:flex"
+            className="group hidden items-center gap-2 whitespace-nowrap rounded-md border border-hairline px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-hairline-strong hover:text-content active:scale-[0.98] sm:flex"
           >
             <Search className="h-3.5 w-3.5" />
             <kbd className="text-[10px] text-faint group-hover:text-muted">
@@ -114,7 +119,7 @@ export function Nav() {
             type="button"
             onClick={openPalette}
             aria-label="Open command palette"
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-hairline text-muted transition-colors hover:border-hairline-strong hover:text-content sm:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-hairline text-muted transition-colors hover:border-hairline-strong hover:text-content active:scale-[0.98] sm:hidden"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -123,7 +128,7 @@ export function Nav() {
             href="https://github.com/chaoticfame"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-hairline px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-hairline-strong hover:text-content"
+            className="whitespace-nowrap rounded-md border border-hairline px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-hairline-strong hover:text-content active:scale-[0.98]"
           >
             GitHub ↗
           </a>

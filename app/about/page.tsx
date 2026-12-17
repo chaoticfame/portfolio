@@ -90,6 +90,70 @@ export default function AboutPage() {
             </div>
           </Reveal>
         </div>
+
+        {/* Experience & Leadership */}
+        <div className="mt-20 border-t border-hairline/70 pt-14">
+          <Reveal className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-faint">
+            <span className="text-muted">01</span>
+            <span className="h-px w-8 bg-hairline-strong" />
+            <span>Experience &amp; Leadership</span>
+          </Reveal>
+
+          <div className="flex flex-col gap-6">
+            {about.experience.map((entry, idx) => (
+              <Reveal key={entry.org} delay={idx * 0.06}>
+                <div className="rounded-xl border border-hairline bg-panel/20 p-6 md:p-8">
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+                    <div>
+                      <h2 className="text-lg font-semibold tracking-tight text-content">
+                        {entry.role}
+                      </h2>
+                      <p className="mt-1 font-mono text-xs text-muted">
+                        {entry.org} · {entry.location}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-faint">
+                      {entry.period}
+                    </span>
+                  </div>
+                  <ul className="mt-5 flex flex-col gap-2.5 text-sm leading-relaxed text-muted">
+                    {entry.highlights.map((bullet) => (
+                      <li key={bullet} className="flex gap-2.5">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-hairline-strong" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Education */}
+        <div className="mt-14 border-t border-hairline/70 pt-14">
+          <Reveal className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-faint">
+            <span className="text-muted">02</span>
+            <span className="h-px w-8 bg-hairline-strong" />
+            <span>Education</span>
+          </Reveal>
+
+          <Reveal>
+            <div className="flex flex-col justify-between gap-2 rounded-xl border border-hairline bg-panel/20 p-6 sm:flex-row sm:items-baseline md:p-8">
+              <div>
+                <h2 className="text-lg font-semibold tracking-tight text-content">
+                  {about.education.degree}
+                </h2>
+                <p className="mt-1 font-mono text-xs text-muted">
+                  {about.education.school} · {about.education.location}
+                </p>
+              </div>
+              <span className="font-mono text-xs text-faint">
+                {about.education.period}
+              </span>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

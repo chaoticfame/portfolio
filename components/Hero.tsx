@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { metrics, profile, socialLinks } from "@/lib/data";
+import { Magnetic } from "./ui/Magnetic";
 
 const container = {
   hidden: {},
@@ -21,13 +23,29 @@ const item = {
 };
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const gridY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const vignetteY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+
   return (
     <section
       id="overview"
+      ref={sectionRef}
       className="relative scroll-mt-24 overflow-hidden border-b border-hairline/70"
     >
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
-      <div className="pointer-events-none absolute inset-0 bg-vignette" />
+      <motion.div
+        style={reduceMotion ? undefined : { y: gridY }}
+        className="pointer-events-none absolute inset-0 bg-grid opacity-60 will-change-transform"
+      />
+      <motion.div
+        style={reduceMotion ? undefined : { y: vignetteY }}
+        className="pointer-events-none absolute inset-0 bg-vignette will-change-transform"
+      />
 
       <motion.div
         variants={container}
@@ -73,19 +91,20 @@ export function Hero() {
         {/* Direct links */}
         <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
           {socialLinks.map(({ label, handle, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="group inline-flex items-center gap-2.5 rounded-lg border border-hairline bg-panel/30 px-4 py-2.5 transition-colors hover:border-hairline-strong hover:bg-panel/60"
-            >
-              <Icon className="h-4 w-4 text-muted transition-colors group-hover:text-content" />
-              <span className="text-sm text-muted transition-colors group-hover:text-content">
-                {label}
-              </span>
-              <span className="font-mono text-xs text-faint">{handle}</span>
-            </a>
+            <Magnetic key={label} strength={0.14}>
+              <a
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="group inline-flex items-center gap-2.5 rounded-lg border border-hairline bg-panel/30 px-4 py-2.5 transition-colors hover:border-hairline-strong hover:bg-panel/60 active:scale-[0.98]"
+              >
+                <Icon className="h-4 w-4 text-muted transition-colors group-hover:text-content" />
+                <span className="text-sm text-muted transition-colors group-hover:text-content">
+                  {label}
+                </span>
+                <span className="font-mono text-xs text-faint">{handle}</span>
+              </a>
+            </Magnetic>
           ))}
         </motion.div>
 

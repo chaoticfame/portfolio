@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { profile, projects } from "@/lib/data";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectScrollList } from "./ProjectScrollList";
+import { Magnetic } from "./ui/Magnetic";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -17,13 +18,7 @@ export function Projects() {
           description="Real builds framed as case studies — the problem each one solves, what I built, the tech behind it, and where to see it."
         />
 
-        <div className="flex flex-col gap-4">
-          {projects.map((project, i) => (
-            <Reveal as="article" key={project.id} delay={i * 0.05}>
-              <ProjectCard project={project} index={i} />
-            </Reveal>
-          ))}
-        </div>
+        <ProjectScrollList projects={projects} />
 
         {/* Client-oriented CTA */}
         <Reveal className="mt-6">
@@ -37,13 +32,15 @@ export function Projects() {
                 organizations, and small businesses.
               </p>
             </div>
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-hairline bg-panel/40 px-5 py-2.5 font-mono text-sm text-content transition-colors hover:border-hairline-strong hover:bg-panel/70"
-            >
-              Let&apos;s Work Together
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            <Magnetic strength={0.16}>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-hairline bg-panel/40 px-5 py-2.5 font-mono text-sm text-content transition-colors hover:border-hairline-strong hover:bg-panel/70 active:scale-[0.98]"
+              >
+                Let&apos;s Work Together
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </Magnetic>
           </div>
         </Reveal>
       </div>
